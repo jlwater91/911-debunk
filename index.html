@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>September 11, 2001: The Forensic Evidence Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        /* Custom Chart Container Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        /* Custom Scrollbar for text panels */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Steel texture effect */
+        .steel-bg {
+            background-color: #f8fafc;
+            background-image: linear-gradient(90deg, #e2e8f0 1px, transparent 1px), linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed steel-bg selection:bg-red-200 selection:text-red-900">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-slate-900 text-slate-100 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🏢</span>
+                    <h1 class="font-bold text-xl tracking-wider">SEPTEMBER 11 <span class="text-red-400">FORENSIC ARCHIVE</span></h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex space-x-4">
+                        <button onclick="scrollToSection('section-aviation')" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Aviation</button>
+                        <button onclick="scrollToSection('section-wtc')" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">WTC Collapse</button>
+                        <button onclick="scrollToSection('section-myths')" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Myths</button>
+                        <button onclick="scrollToSection('section-pentagon')" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Pentagon</button>
+                        <button onclick="scrollToSection('section-evidence')" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Evidence</button>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-300 hover:text-white focus:outline-none">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 pb-2">
+            <button onclick="scrollToSection('section-aviation')" class="block text-left w-full px-4 py-2 hover:bg-slate-700">Aviation</button>
+            <button onclick="scrollToSection('section-wtc')" class="block text-left w-full px-4 py-2 hover:bg-slate-700">WTC Collapse</button>
+            <button onclick="scrollToSection('section-myths')" class="block text-left w-full px-4 py-2 hover:bg-slate-700">Myths</button>
+            <button onclick="scrollToSection('section-pentagon')" class="block text-left w-full px-4 py-2 hover:bg-slate-700">Pentagon</button>
+            <button onclick="scrollToSection('section-evidence')" class="block text-left w-full px-4 py-2 hover:bg-slate-700">Evidence</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900 z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 relative z-20 flex flex-col items-center text-center">
+            <div class="inline-block px-4 py-1 mb-4 rounded-full bg-red-500/20 text-red-300 border border-red-500/50 text-sm font-semibold uppercase tracking-widest">
+                Forensic Analysis
+            </div>
+            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+                September 11, 2001: The Evidence
+            </h2>
+            <p class="text-xl text-slate-300 max-w-3xl mx-auto mb-8">
+                A comprehensive forensic examination of the September 11 attacks. Explore the aviation data, structural engineering analysis, and physical evidence that confirms the historical record.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="scrollToSection('section-myths')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-lg transition-all shadow-[0_0_15px_rgba(239,68,68,0.5)]">
+                    Examine Claims
+                </button>
+                <button onclick="scrollToSection('section-aviation')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-lg border border-slate-600 transition-all">
+                    View Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: Aviation Evidence -->
+    <section id="section-aviation" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900 mb-4 border-l-4 border-red-500 pl-4 inline-block">The Four Flights: Verified by Radar and DNA</h3>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto mt-6">
+                    The official record identifies four specific aircraft hijacked on September 11, 2001. Each flight is verified by multiple independent data sources.
+                </p>
+            </div>
+
+            <!-- Flight Data Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-12 border border-slate-200">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold">Flight</th>
+                                <th class="px-6 py-4 text-left font-bold">Aircraft Type</th>
+                                <th class="px-6 py-4 text-left font-bold">Departure</th>
+                                <th class="px-6 py-4 text-left font-bold">Impact Time</th>
+                                <th class="px-6 py-4 text-left font-bold">Impact Location</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold text-slate-900">AA 11</td>
+                                <td class="px-6 py-4 text-slate-700">Boeing 767-223ER</td>
+                                <td class="px-6 py-4 text-slate-700">7:59 AM (Boston)</td>
+                                <td class="px-6 py-4 text-slate-700">8:46 AM</td>
+                                <td class="px-6 py-4 text-slate-700">WTC 1 (North Tower)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold text-slate-900">UA 175</td>
+                                <td class="px-6 py-4 text-slate-700">Boeing 767-222</td>
+                                <td class="px-6 py-4 text-slate-700">8:15 AM (Boston)</td>
+                                <td class="px-6 py-4 text-slate-700">9:03 AM</td>
+                                <td class="px-6 py-4 text-slate-700">WTC 2 (South Tower)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold text-slate-900">AA 77</td>
+                                <td class="px-6 py-4 text-slate-700">Boeing 757-223</td>
+                                <td class="px-6 py-4 text-slate-700">8:20 AM (Dulles)</td>
+                                <td class="px-6 py-4 text-slate-700">9:37 AM</td>
+                                <td class="px-6 py-4 text-slate-700">Pentagon</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold text-slate-900">UA 93</td>
+                                <td class="px-6 py-4 text-slate-700">Boeing 757-222</td>
+                                <td class="px-6 py-4 text-slate-700">8:42 AM (Newark)</td>
+                                <td class="px-6 py-4 text-slate-700">10:03 AM</td>
+                                <td class="px-6 py-4 text-slate-700">Shanksville, PA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Multiple Independent Verifications</h4>
+                    <p class="text-slate-600 mb-4">
+                        The existence and fate of these aircraft is confirmed by:
+                    </p>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Radar Tracks:</strong> Continuous FAA and NORAD radar data showing flight paths and deviations</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Passenger Manifests:</strong> Verified by families and DNA analysis</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Security Footage:</strong> Airport cameras showing hijackers boarding</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Seismic Data:</strong> Ground shaking recorded at exact impact times (8:46:40 and 9:03:11)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Cockpit Voice Recorders:</strong> Recovered from Flight 93, documenting passenger revolt</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-6 shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold mb-4 text-center text-slate-700">The "No Planes" Theory Debunked</h4>
+                    <p class="text-slate-600 mb-4">
+                        The claim that no planes hit the towers is forensically untenable. The impacts were:
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li>• Witnessed by tens of thousands of New Yorkers</li>
+                        <li>• Captured on multiple independent video feeds</li>
+                        <li>• Recorded by seismic stations (requires massive kinetic energy transfer)</li>
+                        <li>• Documented by wreckage recovery (landing gear, engine parts with serial numbers)</li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                        <p class="text-sm font-semibold text-red-900">
+                            Seismic data cannot be faked by holograms or CGI. It requires a 130-ton aircraft traveling at 400+ mph to transfer kinetic energy into bedrock.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: WTC Collapse Physics -->
+    <section id="section-wtc" class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900 mb-4">The Physics of Collapse</h3>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                    The collapse of the Twin Towers and WTC 7 is explained by structural engineering principles, not controlled demolition.
+                </p>
+            </div>
+
+            <!-- Steel Temperature Chart -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border border-slate-200 mb-12">
+                <h4 class="text-xl font-bold mb-6 text-center text-slate-900">Thermal Degradation of Structural Steel</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold">Temperature (°C)</th>
+                                <th class="px-6 py-4 text-left font-bold">Temperature (°F)</th>
+                                <th class="px-6 py-4 text-left font-bold">Effect on Structural Steel</th>
+                                <th class="px-6 py-4 text-left font-bold">Status in WTC Fires</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">20°C</td>
+                                <td class="px-6 py-4">68°F</td>
+                                <td class="px-6 py-4">100% Strength</td>
+                                <td class="px-6 py-4 text-green-600">Pre-Impact</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">300°C</td>
+                                <td class="px-6 py-4">570°F</td>
+                                <td class="px-6 py-4">No significant loss</td>
+                                <td class="px-6 py-4 text-yellow-600">Early Fire Stages</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-red-50">
+                                <td class="px-6 py-4 font-semibold text-red-900">600°C</td>
+                                <td class="px-6 py-4 text-red-900">1,100°F</td>
+                                <td class="px-6 py-4 text-red-900"><strong>~50% Strength Loss</strong></td>
+                                <td class="px-6 py-4 text-red-600"><strong>Achieved in Impact Zone</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">1,000°C</td>
+                                <td class="px-6 py-4">1,800°F</td>
+                                <td class="px-6 py-4">~90% Strength Loss</td>
+                                <td class="px-6 py-4 text-orange-600">Localized "Hot Spots"</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">1,538°C</td>
+                                <td class="px-6 py-4">2,800°F</td>
+                                <td class="px-6 py-4">Melting Point</td>
+                                <td class="px-6 py-4 text-slate-500"><em>Not Required for Collapse</em></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                    <p class="text-sm font-semibold text-red-900">
+                        "Jet fuel can't melt steel beams" is scientifically accurate but irrelevant. Steel doesn't need to melt—it only needs to lose 50% of its strength at 600°C (1,100°F), which was easily achieved by the fires.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Collapse Mechanism -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white rounded-xl p-8 border border-slate-200 shadow-md">
+                    <h4 class="text-2xl font-bold mb-4 text-slate-900">WTC 1 & 2: Progressive Collapse</h4>
+                    <ol class="space-y-3 text-slate-700">
+                        <li class="flex gap-3">
+                            <span class="font-bold text-red-500">1.</span>
+                            <span><strong>Impact Damage:</strong> Boeing 767s severed perimeter columns and stripped fireproofing from steel trusses</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-red-500">2.</span>
+                            <span><strong>Fire Heating:</strong> Jet fuel ignited office contents (paper, furniture). Fires reached 600°C+</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-red-500">3.</span>
+                            <span><strong>Sagging Trusses:</strong> Heated floor trusses sagged, pulling perimeter columns inward (55 inches of bowing observed)</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-red-500">4.</span>
+                            <span><strong>Column Buckling:</strong> Weakened columns buckled. Upper floors began to fall</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-red-500">5.</span>
+                            <span><strong>Dynamic Impact:</strong> Falling mass exceeded static load capacity of floors below, causing progressive collapse</span>
+                        </li>
+                    </ol>
+                    <div class="mt-4 p-3 bg-slate-100 rounded text-sm text-slate-600">
+                        <strong>Collapse Time:</strong> WTC 1 took ~11 seconds (not free-fall speed of 9 seconds), indicating structural resistance.
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-xl p-8 border border-slate-700 shadow-md">
+                    <h4 class="text-2xl font-bold mb-4 text-red-400">WTC 7: Thermal Expansion Failure</h4>
+                    <p class="text-slate-300 mb-4">
+                        WTC 7 was not hit by a plane, yet collapsed at 5:20 PM. This is explained by a new failure mode: <strong>thermal expansion</strong>.
+                    </p>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex gap-3">
+                            <span class="text-red-400">•</span>
+                            <span>Debris from WTC 1 severed 7 exterior columns and ignited fires on 10 floors</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">•</span>
+                            <span>Sprinkler system failed due to water main damage</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">•</span>
+                            <span>Fires burned uncontrolled for 7 hours</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">•</span>
+                            <span>Heated beams expanded, pushing Girder A2001 off its seat at Column 79</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">•</span>
+                            <span>Column 79 buckled, triggering internal collapse (visible as penthouse falling first)</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-slate-800 border-l-4 border-red-500 rounded">
+                        <p class="text-sm text-slate-300">
+                            <strong class="text-red-400">The "Free Fall" Explained:</strong> The facade fell at gravitational acceleration for 2.25 seconds because the interior structure had already collapsed. The shell fell into a hollow crater.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Myth Debunker -->
+    <section id="section-myths" class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900 mb-4">Debunking Common Conspiracy Claims</h3>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Click on a claim below to reveal the scientific and forensic rebuttal.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="myth-container">
+                <!-- Myth Cards generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Pentagon Evidence -->
+    <section id="section-pentagon" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">Pentagon Attack: Flight 77</h3>
+                <p class="text-lg text-slate-300 max-w-3xl mx-auto">
+                    The claim that a missile hit the Pentagon is contradicted by physical wreckage, DNA evidence, and impact physics.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+                    <h4 class="text-2xl font-bold mb-4 text-red-400">Physical Evidence Recovered</h4>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold">✓</span>
+                            <span><strong>Landing gear struts and wheel hubs</strong> matching Boeing 757 specifications</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold">✓</span>
+                            <span><strong>Engine diffuser cases</strong> with serial numbers traced to Flight 77</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold">✓</span>
+                            <span><strong>Fuselage skin</strong> with American Airlines livery photographed on the lawn</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold">✓</span>
+                            <span><strong>Flight Data Recorder</strong> recovered September 14, mapping exact flight path</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold">✓</span>
+                            <span><strong>DNA of all 64 victims</strong> (53 passengers, 6 crew, 5 hijackers) identified by Armed Forces Institute of Pathology</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+                    <h4 class="text-2xl font-bold mb-4 text-red-400">The "Hole Size" Myth</h4>
+                    <p class="text-slate-300 mb-4">
+                        Skeptics claim the impact hole was too small for a 124-foot wingspan Boeing 757. This misunderstands high-velocity impact physics.
+                    </p>
+                    <div class="space-y-3 text-slate-300 text-sm">
+                        <p>
+                            <strong class="text-white">Aircraft Structure:</strong> A Boeing 757 is a lightweight aluminum tube, not a solid projectile. At 530 mph, aluminum behaves like a fluid upon impact.
+                        </p>
+                        <p>
+                            <strong class="text-white">Pentagon Structure:</strong> Recently renovated with blast-resistant windows, steel reinforcement, and Kevlar cloth (post-Oklahoma City bombing).
+                        </p>
+                        <p>
+                            <strong class="text-white">Wing Disintegration:</strong> Wings sheared off on contact with reinforced concrete, scattering as debris on the lawn. They lacked the mass to punch through.
+                        </p>
+                        <p>
+                            <strong class="text-white">Fuselage Penetration:</strong> The central fuselage (carrying engines, landing gear, fuel) punched through three rings. The 16-foot "hole" cited by theorists was the <em>exit hole</em> in the C-Ring, not the 90-foot entry hole in the E-Ring.
+                        </p>
+                    </div>
+                    <div class="mt-4 p-4 bg-slate-900 border-l-4 border-red-500 rounded">
+                        <p class="text-sm text-red-300 font-semibold">
+                            Purdue University's finite element analysis simulation confirmed the "shredding" effect, matching observed damage perfectly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Chemical Evidence -->
+    <section id="section-evidence" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">The Nanothermite Myth</h3>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                    Claims of explosive residue in WTC dust have been thoroughly debunked by materials science.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl p-8 border border-slate-200 shadow-md">
+                    <h4 class="text-xl font-bold mb-4 text-slate-900">The Harrit et al. Claim (2009)</h4>
+                    <p class="text-slate-700 mb-4">
+                        A paper claimed "red-gray chips" in WTC dust were unreacted "nanothermite" explosive based on:
+                    </p>
+                    <ul class="space-y-2 text-slate-700 text-sm">
+                        <li>• Presence of iron and aluminum</li>
+                        <li>• Ignition when heated to 430°C</li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                        <p class="text-sm text-red-900">
+                            <strong>Critical Flaw:</strong> The journal's editor-in-chief resigned in protest, citing failure of peer review.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-xl p-8 border border-slate-700 shadow-md">
+                    <h4 class="text-xl font-bold mb-4 text-red-400">The Scientific Rebuttal (Dr. James Millette)</h4>
+                    <p class="text-slate-300 mb-4">
+                        Using Transmission Electron Microscopy (TEM), Millette identified the chips as:
+                    </p>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex gap-3">
+                            <span class="text-red-400">✓</span>
+                            <span><strong>LaClede Standard Primer:</strong> Rust-proofing paint applied to WTC steel in the 1960s</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">✓</span>
+                            <span><strong>Composition:</strong> Cured epoxy resin with iron oxide and kaolin (clay mineral)</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">✓</span>
+                            <span><strong>No Elemental Aluminum:</strong> Aluminum was chemically bound in clay, not reactive</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-red-400">✓</span>
+                            <span><strong>"Ignition":</strong> Simply epoxy resin burning off—standard polymer reaction</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-slate-800 border-l-4 border-red-500 rounded">
+                        <p class="text-sm text-slate-300">
+                            The "iron-rich spheres" are common fly ash from combustion, found in ordinary house fires—not unique to thermite.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold text-slate-900 mb-6">The Evidence Speaks</h3>
+            <p class="text-lg text-slate-600 mb-6">
+                The forensic examination of September 11, 2001 reveals a consistent and unbroken chain of evidence supporting the historical consensus: the attacks were acts of terrorism committed by Al-Qaeda using hijacked commercial aircraft.
+            </p>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <div class="text-3xl mb-3">✈️</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Aviation</h4>
+                    <p class="text-sm text-slate-600">Verified by radar, black boxes, wreckage, and DNA</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <div class="text-3xl mb-3">🏗️</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Structural</h4>
+                    <p class="text-sm text-slate-600">Explained by physics of fire-induced progressive collapse</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <div class="text-3xl mb-3">🔬</div>
+                    <h4 class="font-bold text-slate-900 mb-2">Chemical</h4>
+                    <p class="text-sm text-slate-600">"Thermite" claims debunked as paint chips</p>
+                </div>
+            </div>
+            <p class="text-slate-600 italic">
+                To accept the hoax narrative, one must ignore the DNA of the victims, the physics of steel at 600°C, the cockpit voice recorders, and the testimony of thousands of witnesses.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-2xl mb-4">🕊️</div>
+            <p class="mb-4">In memory of the 2,977 victims of September 11, 2001</p>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-sm">
+                <p>Forensic Analysis Archive</p>
+                <p class="mt-2">Based on NIST reports, 9/11 Commission findings, and peer-reviewed engineering research</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            }
+        }
+
+        // Myth data
+        const mythData = [
+            {
+                id: 1,
+                claim: "Jet fuel can't melt steel beams",
+                fact: "This is scientifically accurate but irrelevant. Steel doesn't need to melt to fail—it loses 50% of its strength at 600°C (1,100°F). Jet fuel fires easily reached this temperature, especially where fireproofing was stripped by the impact. The melting point of steel (1,538°C) was never required for collapse.",
+                icon: "🔥"
+            },
+            {
+                id: 2,
+                claim: "The buildings fell at free-fall speed, proving controlled demolition",
+                fact: "WTC 1 and 2 did NOT fall at free-fall speed. Video analysis shows WTC 1 took ~11 seconds to collapse, while vacuum free-fall would be ~9 seconds. This 2-second difference proves the structure below provided resistance. WTC 7's 2.25 seconds of free-fall occurred only after the interior had already collapsed—the facade was falling into a hollow crater.",
+                icon: "⏱️"
+            },
+            {
+                id: 3,
+                claim: "No plane hit the Pentagon—it was a missile",
+                fact: "Physical wreckage of a Boeing 757 was recovered, including landing gear, engine parts with serial numbers, and fuselage skin with American Airlines livery. DNA of all 64 people aboard (including the 5 hijackers) was identified. The 'small hole' argument ignores that lightweight aluminum wings disintegrated on impact with reinforced concrete, while the heavy fuselage punched through three rings.",
+                icon: "🏛️"
+            },
+            {
+                id: 4,
+                claim: "Nanothermite explosives were found in WTC dust",
+                fact: "The 'red-gray chips' were identified by Dr. James Millette as LaClede Standard Primer—rust-proofing paint applied to WTC steel in the 1960s. The chips contained iron oxide and kaolin clay (not elemental aluminum needed for thermite). The 'ignition' was simply epoxy resin burning off. The journal editor resigned in protest of the original paper's publication.",
+                icon: "🧪"
+            },
+            {
+                id: 5,
+                claim: "WTC 7 collapsed without being hit by a plane—proof of controlled demolition",
+                fact: "WTC 7 was severely damaged by debris from WTC 1, which severed 7 exterior columns. Fires burned uncontrolled for 7 hours due to failed sprinklers. NIST identified thermal expansion as the failure mode: heated beams pushed Girder A2001 off its seat at Column 79, triggering progressive internal collapse. Firefighters measured the building's bulge and predicted collapse hours before it happened.",
+                icon: "🏢"
+            },
+            {
+                id: 6,
+                claim: "The 'No Planes' theory—the impacts were CGI or holograms",
+                fact: "Seismic stations recorded ground shaking at the exact moments of impact (8:46:40 and 9:03:11). Seismic data requires massive kinetic energy transfer from a physical object—it cannot be faked by holograms or CGI. Wreckage with serial numbers was recovered. Tens of thousands of witnesses saw the planes. Multiple independent video feeds captured the impacts.",
+                icon: "📹"
+            },
+            {
+                id: 7,
+                claim: "Flight 93 was shot down by a military jet",
+                fact: "The Cockpit Voice Recorder documents the passenger revolt in detail, with hijackers shouting 'Pull it down!' as passengers breached the cockpit. There is no sound of missile detonation or engine separation. The 'white jet' was identified as a civilian Dassault Falcon 20 asked by ATC to investigate the crash site. Light debris scattered due to high-speed impact (563 mph) into soft soil, throwing material into the air where wind dispersed it.",
+                icon: "✈️"
+            },
+            {
+                id: 8,
+                claim: "Insider trading on airline stocks proves foreknowledge",
+                fact: "The SEC investigation traced the 'suspicious' put options to innocuous sources: 95% of United Airlines puts were from a single institutional investor who also bought American Airlines stock (contradicting conspiracy). American Airlines trades were traced to subscribers of an investment newsletter based on technical analysis. No evidence of anyone with advance knowledge profiting was found.",
+                icon: "📈"
+            },
+            {
+                id: 9,
+                claim: "The Air Force 'stood down' and allowed the attacks",
+                fact: "In 2001, NORAD's defense was oriented outward (Soviet bombers), not inward. Only 14 fighter jets were on alert in the 48 states. The FAA was delayed in notifying NORAD: Flight 11 notification came 9 minutes before impact; Flight 175 notification came after impact. A 'phantom Flight 11' report sent fighters out over the ocean, leaving DC airspace open. This was a failure of competence and outdated protocols, not malice.",
+                icon: "🛩️"
+            },
+            {
+                id: 10,
+                claim: "BBC reported WTC 7 collapse 20 minutes early—proof of a script",
+                fact: "By afternoon, WTC 7's structural failure was visible. FDNY used transits to measure the building's bulge and reported 'the building is going to come down.' This assessment was passed to the press. BBC (like CNN) reported the expectation of collapse as breaking news. Due to the chaos of live broadcasting, the anchor misstated it as past-tense while the building was still visible. This was a reporting error, not evidence of a script.",
+                icon: "📺"
+            }
+        ];
+
+        // Generate myth cards
+        function generateMythCards() {
+            const container = document.getElementById('myth-container');
+            mythData.forEach(myth => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md border border-slate-200 overflow-hidden';
+                card.innerHTML = `
+                    <button onclick="toggleMyth(${myth.id})" class="w-full text-left p-6 hover:bg-slate-50 transition-colors flex items-start gap-4">
+                        <div class="text-3xl flex-shrink-0">${myth.icon}</div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg text-slate-900 mb-1">Claim: ${myth.claim}</h4>
+                            <p class="text-sm text-red-600 font-semibold">Click to reveal the evidence</p>
+                        </div>
+                        <div class="text-2xl text-slate-400" id="arrow-${myth.id}">▼</div>
+                    </button>
+                    <div id="myth-${myth.id}" class="hidden p-6 pt-0 border-t border-slate-200 bg-slate-50">
+                        <p class="text-slate-700"><strong class="text-green-700">Fact:</strong> ${myth.fact}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleMyth(id) {
+            const content = document.getElementById(`myth-${id}`);
+            const arrow = document.getElementById(`arrow-${id}`);
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('fade-in');
+                arrow.textContent = '▲';
+            } else {
+                content.classList.add('hidden');
+                arrow.textContent = '▼';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            generateMythCards();
+        });
+    </script>
+
+</body>
+</html>
+

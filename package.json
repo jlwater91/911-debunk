@@ -1,0 +1,29 @@
+{
+  "name": "911-debunk",
+  "version": "1.0.0",
+  "description": "September 11, 2001: The Forensic Evidence Archive - A comprehensive examination of the 9/11 attacks",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jlwater91/911-debunk.git"
+  },
+  "keywords": [
+    "911",
+    "september-11",
+    "forensic-analysis",
+    "debunk",
+    "conspiracy-theories",
+    "data-visualization"
+  ],
+  "author": "jlwater91",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/jlwater91/911-debunk/issues"
+  },
+  "homepage": "https://github.com/jlwater91/911-debunk#readme"
+}
+
